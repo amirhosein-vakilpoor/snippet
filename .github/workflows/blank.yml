@@ -1,8 +1,8 @@
 name: Fetch Google
 
 on:
-  workflow_dispatch:   # manual run
-  push:                # also runs on push
+  workflow_dispatch:
+  push:
 
 jobs:
   fetch:
@@ -10,10 +10,10 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
@@ -35,7 +35,5 @@ jobs:
           response = requests.get(url, headers=headers)
 
           print("Status:", response.status_code)
-          print("---- HTML START ----")
-          print(response.text[:2000])  # print first 2000 chars
-          print("---- HTML END ----")
+          print(response.text[:2000])
           EOF
