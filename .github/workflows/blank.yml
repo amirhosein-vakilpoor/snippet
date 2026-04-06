@@ -1,0 +1,41 @@
+name: Fetch Google
+
+on:
+  workflow_dispatch:   # manual run
+  push:                # also runs on push
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Fetch google.com
+        run: |
+          python <<EOF
+          import requests
+
+          url = "https://www.google.com"
+
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                            "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+          }
+
+          response = requests.get(url, headers=headers)
+
+          print("Status:", response.status_code)
+          print("---- HTML START ----")
+          print(response.text[:2000])  # print first 2000 chars
+          print("---- HTML END ----")
+          EOF
